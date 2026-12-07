@@ -28,7 +28,7 @@ export default function Login({ onLogin }) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.06] [background:repeating-linear-gradient(-45deg,#fff_0_14px,transparent_14px_32px)] [mask-image:linear-gradient(to_top_right,transparent,#000)]" />
         <div className="relative flex items-center gap-3">
           <img src={logo} alt="" className="h-11 w-11 rounded-full bg-white ring-2 ring-white/20" />
-          <span className="leading-tight"><span className="block font-bold tracking-wide">SUPERAPPS</span><span className="block text-sm text-gray-400">PT Yahata Fastener Indonesia</span></span>
+          <span className="leading-tight"><span className="block font-bold tracking-wide">SAFETY</span><span className="block text-sm text-gray-400">PT Yahata Fastener Indonesia</span></span>
         </div>
         <div className="relative max-w-md">
           <h2 className="text-4xl font-bold leading-tight tracking-tight">Satu pintu untuk semua sistem internal YFI.</h2>
@@ -41,7 +41,7 @@ export default function Login({ onLogin }) {
         <div className="w-full max-w-sm animate-muncul">
           <div className="mb-6 flex flex-col items-center text-center lg:items-start lg:text-left">
             <img src={logo} alt="Logo PT Yahata Fastener Indonesia" className="mb-3 h-16 w-16 rounded-full lg:hidden" />
-            <h1 className="text-2xl font-bold tracking-tight text-gray-950">Masuk ke Superapps</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-gray-950">Masuk ke Safety</h1>
             <p className="text-sm text-gray-500">Gunakan NIK dan password Anda.</p>
           </div>
 

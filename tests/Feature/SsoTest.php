@@ -30,7 +30,7 @@ class SsoTest extends TestCase
     public function test_tiket_bisa_diverifikasi_penerima(): void
     {
         $this->actingAs($this->akun('90011', true));
-        $this->getJson('/api/sistem')->assertExactJson([['kode' => 'safety', 'nama' => 'Safety Patrol & 5S/5R', 'ket' => config('sistem.safety.ket')]]);
+        $this->getJson('/api/sistem')->assertExactJson([['kode' => 'safety', 'nama' => 'Safety Patrol', 'ket' => config('sistem.safety.ket')]]);
 
         $url = $this->postJson('/api/sso/safety')->assertOk()->json('url');
         $this->assertStringStartsWith('http://sp.test/sso#tiket=', $url);
@@ -42,6 +42,16 @@ class SsoTest extends TestCase
         [$nik, $exp] = explode('|', base64_decode(strtr($b, '-_', '+/')), 2);
         $this->assertSame('90011', $nik);
         $this->assertEqualsWithDelta(time() + 60, (int) $exp, 2);
+    }
+
+    public function test_kartu_security_muncul_bila_dicentang(): void
+    {
+        config(['sistem.security.secret' => self::KUNCI, 'sistem.security.url' => 'http://sec.test']);
+        $this->actingAs($this->akun('90041', true));
+        DB::table('akses')->insert(['nik' => '90041', 'sistem' => 'security']);
+
+        $this->assertSame(['safety', 'security'], collect($this->getJson('/api/sistem')->json())->pluck('kode')->all());
+        $this->assertStringStartsWith('http://sec.test/sso#tiket=', $this->postJson('/api/sso/security')->assertOk()->json('url'));
     }
 
     public function test_tanpa_akses_ditolak(): void

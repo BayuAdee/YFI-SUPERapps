@@ -56,7 +56,7 @@ export default function App() {
         <button onClick={() => go('HOME')} className="flex items-center gap-3 border-b border-white/10 px-5 py-5 text-left" aria-label="Ke Beranda">
           <img src={logo} alt="" className="h-10 w-10 shrink-0 rounded-full bg-white ring-2 ring-white/20" />
           <span className="leading-tight">
-            <span className="block text-sm font-bold tracking-wide text-white">SUPERAPPS</span>
+            <span className="block text-sm font-bold tracking-wide text-white">SAFETY</span>
             <span className="block text-xs text-gray-400">PT Yahata Fastener Indonesia</span>
           </span>
         </button>
@@ -89,7 +89,7 @@ export default function App() {
           <button onClick={() => go('HOME')} className="flex min-w-0 items-center gap-3 text-left" aria-label="Ke Beranda">
             <img src={logo} alt="" className="h-9 w-9 shrink-0 rounded-full bg-white" />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-sm font-bold tracking-wide">SUPERAPPS</span>
+              <span className="block truncate text-sm font-bold tracking-wide">SAFETY</span>
               <span className="block truncate text-xs text-gray-400">{profile.name} · {sub}</span>
             </span>
           </button>
@@ -113,7 +113,7 @@ export default function App() {
         </main>
 
         <footer className="hidden border-t border-gray-200 bg-white px-4 py-4 text-center text-xs text-gray-500 lg:block">
-          © {new Date().getFullYear()} PT Yahata Fastener Indonesia · Superapps · Penggunaan internal
+          © {new Date().getFullYear()} PT Yahata Fastener Indonesia · Safety · Penggunaan internal
         </footer>
       </div>
 

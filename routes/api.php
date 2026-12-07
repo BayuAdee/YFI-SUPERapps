@@ -6,11 +6,12 @@ use App\Http\Controllers\SistemController as S;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [A::class, 'login'])->middleware('throttle:10,1');
+Route::post('/provisi/{kode}', [S::class, 'provisi'])->middleware('throttle:30,1');   // server-ke-server, ditandatangani
+Route::patch('/provisi/{kode}', [S::class, 'provisiUbah'])->middleware('throttle:30,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [A::class, 'me']);
-    Route::post('/logout', [A::class, 'logout']);
-    Route::get('/sistem', [S::class, 'index']);
+    Route::post('/logout', [A::class, 'logout']);    Route::get('/sistem', [S::class, 'index']);
     Route::post('/sso/{kode}', [S::class, 'sso']);
 
     Route::middleware('can:superadmin')->group(function () {

@@ -1,4 +1,4 @@
-# Superapps — PT Yahata Fastener Indonesia (YFI)
+# Safety — PT Yahata Fastener Indonesia (YFI)
 
 Portal pintu masuk tunggal (*Single Sign-On Gateway*) untuk seluruh sistem informasi internal di lingkungan **PT Yahata Fastener Indonesia (YFI)**. 
 
@@ -62,6 +62,8 @@ DB_PASSWORD=root
 
 SEED_PASSWORD=rahasia123
 SSO_SECRET_SAFETY=kunci_rahasia_minimal_32_karakter
+URL_SECURITY=http://192.168.2.106:3000
+SSO_SECRET_SECURITY=kunci_rahasia_lain_minimal_32_karakter
 ```
 
 ### 3. Install Dependensi Backend (PHP)
@@ -121,7 +123,7 @@ npm run dev
 
 | Komponen | URL Lokal | Keterangan |
 |---|---|---|
-| **Frontend Portal** | `http://localhost:5174` | Halaman antarmuka Superapps |
+| **Frontend Portal** | `http://localhost:5174` | Halaman antarmuka Safety |
 | **Backend API** | `http://127.0.0.1:8001` | API Laravel (diteruskan via proxy Vite `/api`) |
 | **Sistem Safety Patrol** | `http://localhost:5173` | Sistem tujuan uji coba SSO |
 
@@ -151,8 +153,8 @@ Password awal seluruh akun: **`rahasia123`** *(sesuai nilai `SEED_PASSWORD` di `
 Alur Single Sign-On bekerja secara aman melalui browser redirect tanpa mengirimkan token/secret ke sisi client:
 
 ```
-[Browser] --- (1) Minta Tiket Sistem X (Bearer Token) ---> [Laravel Superapps]
-[Browser] <--- (2) Berikan URL: /sso#tiket=<tiket> -------- [Laravel Superapps]
+[Browser] --- (1) Minta Tiket Sistem X (Bearer Token) ---> [Laravel Safety]
+[Browser] <--- (2) Berikan URL: /sso#tiket=<tiket> -------- [Laravel Safety]
 [Browser] === (3) Redirect ke Sistem Tujuan ==============>> [Safety Patrol / Sistem Lain]
 ```
 

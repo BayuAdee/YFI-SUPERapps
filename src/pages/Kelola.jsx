@@ -142,7 +142,7 @@ export default function Kelola({ me }) {
           </tbody>
         </table>
         <p className="text-xs text-gray-500">
-          Centang = boleh masuk sistem itu dari Superapps. Orang tersebut juga harus punya akun aktif ber-NIK sama di sistem tujuan.
+          Centang = boleh masuk sistem itu dari Safety. Orang tersebut juga harus punya akun aktif ber-NIK sama di sistem tujuan.
           Mengganti NIK di sini tidak mengganti NIK di sistem lain.
         </p>
       </div>
