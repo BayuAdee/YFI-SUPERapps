@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Home, LogOut, Users } from 'lucide-react'
+import { Home, LogOut, Menu, Users, X } from 'lucide-react'
 import { api, hasToken, logout } from './api'
 import logo from './logo.jpg'
 import Beranda from './pages/Beranda'
@@ -14,6 +14,7 @@ const ROLE = { user: 'User', admin: 'Admin', superadmin: 'Superadmin' }
 export default function App() {
   const [profile, setProfile] = useState(undefined) // undefined = memuat, null = belum login
   const [view, setView] = useState('HOME') // HOME, KELOLA (superadmin)
+  const [menuOpen, setMenuOpen] = useState(false) // sidebar tertutup secara default
   const heading = useRef(null)
   const shown = useRef('HOME')
   const load = () => (hasToken() ? api('/me').then(setProfile, () => setProfile(null)) : setProfile(null))
@@ -34,10 +35,17 @@ export default function App() {
     heading.current?.focus()
   }, [view])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false) }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
   if (profile === undefined) return <p className="mt-24 text-center text-sm text-gray-500">Memuat...</p>
   if (!profile) return <Login onLogin={load} />
 
-  const go = (v) => { if (v !== view) { history.pushState({ v }, ''); setView(v) } }
+  const go = (v) => { setMenuOpen(false); if (v !== view) { history.pushState({ v }, ''); setView(v) } }
   const items = [['HOME', 'Beranda', Home], ...(profile.role === 'superadmin' ? [['KELOLA', 'Kelola', Users]] : [])]
   const current = view === 'KELOLA' && profile.role === 'superadmin' ? 'KELOLA' : 'HOME'
   const initials = profile.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
@@ -51,13 +59,22 @@ export default function App() {
         Lewati ke isi
       </a>
 
-      {/* ===== Sidebar (desktop) ===== */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-gray-950 text-gray-300 lg:flex">
+      {/* ===== Latar gelap saat sidebar terbuka ===== */}
+      {menuOpen && (
+        <div onClick={() => setMenuOpen(false)} aria-hidden="true" className="fixed inset-0 z-30 bg-black/50" />
+      )}
+
+      {/* ===== Sidebar (desktop), tertutup secara default ===== */}
+      <aside id="sidebar" aria-hidden={!menuOpen}
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-gray-950 text-gray-300 transition-transform duration-300 ease-in-out ${menuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <button onClick={() => go('HOME')} className="flex items-center gap-3 border-b border-white/10 px-5 py-5 text-left" aria-label="Ke Beranda">
           <img src={logo} alt="" className="h-10 w-10 shrink-0 rounded-full bg-white ring-2 ring-white/20" />
           <span className="leading-tight">
             <span className="block text-sm font-bold tracking-wide text-white">SAFETY</span>
             <span className="block text-xs text-gray-400">PT Yahata Fastener Indonesia</span>
+          </span>
+          <span className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-gray-400 hover:bg-white/10 hover:text-white" aria-hidden="true">
+            <X size={18} />
           </span>
         </button>
         <nav aria-label="Menu utama" className="flex flex-1 flex-col gap-1 p-3">
@@ -83,16 +100,22 @@ export default function App() {
         </div>
       </aside>
 
-      <div className={`flex min-h-dvh flex-col lg:pl-64 ${items.length > 1 ? 'pb-20 lg:pb-0' : ''}`}>
-        {/* ===== Bar atas (HP & tablet) ===== */}
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 bg-gray-950 px-4 text-white lg:hidden">
-          <button onClick={() => go('HOME')} className="flex min-w-0 items-center gap-3 text-left" aria-label="Ke Beranda">
-            <img src={logo} alt="" className="h-9 w-9 shrink-0 rounded-full bg-white" />
-            <span className="min-w-0 leading-tight">
-              <span className="block truncate text-sm font-bold tracking-wide">SAFETY</span>
-              <span className="block truncate text-xs text-gray-400">{profile.name} · {sub}</span>
-            </span>
-          </button>
+      <div className={`flex min-h-dvh flex-col ${items.length > 1 ? 'pb-20 lg:pb-0' : ''}`}>
+        {/* ===== Bar atas ===== */}
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 bg-gray-950 px-4 text-white">
+          <div className="flex min-w-0 items-center gap-2">
+            <button onClick={() => setMenuOpen(true)} aria-label="Buka menu" aria-expanded={menuOpen} aria-controls="sidebar"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-gray-300 hover:bg-white/10 hover:text-white">
+              <Menu size={22} />
+            </button>
+            <button onClick={() => go('HOME')} className="flex min-w-0 items-center gap-3 text-left" aria-label="Ke Beranda">
+              <img src={logo} alt="" className="h-9 w-9 shrink-0 rounded-full bg-white" />
+              <span className="min-w-0 leading-tight">
+                <span className="block truncate text-sm font-bold tracking-wide">SAFETY</span>
+                <span className="block truncate text-xs text-gray-400">{profile.name} · {sub}</span>
+              </span>
+            </button>
+          </div>
           <button onClick={logout} aria-label="Keluar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-gray-300 hover:bg-white/10 hover:text-white">
             <LogOut size={20} />
           </button>
